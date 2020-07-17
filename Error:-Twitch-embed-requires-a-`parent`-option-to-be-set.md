@@ -6,7 +6,7 @@ This error is the result of a new requirement by Twitch, introduced on [March 18
 
 ## How to fix the error
 
-1. Make sure you’re running eleventy-plugin-embed-twitch at version 2.0.0 or higher.
+1. Make sure you’re running eleventy-plugin-embed-twitch at version 1.1.0 or higher.
 1. Edit your [Eleventy configuration file](https://www.11ty.dev/docs/config/), wherever you [installed](https://github.com/gfscott/eleventy-plugin-embed-twitch#installation) this plugin.
 1. Add an options object to the `addPlugin` function, with the value `parent: 'example.com'` — substituting your own domain, of course.
   - The value of `parent` must be a string.
