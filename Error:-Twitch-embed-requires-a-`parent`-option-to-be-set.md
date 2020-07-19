@@ -14,6 +14,7 @@ This error is the result of a new requirement by Twitch, introduced on [March 18
   - Use only the domain, without the protocol or "www" (Example: "https://www.example.com would become "example.com").
   - If the embed will appear on a subdomain, then you need to include the full subdomain as well as the main domain.
 
+### If you’re using [eleventy-plugin-embed-twitch](https://www.npmjs.com/package/eleventy-plugin-embed-twitch) on its own:
 
 #### Before:
 ```javascript
@@ -25,6 +26,25 @@ eleventyConfig.addPlugin(embedTwitch);
 const embedTwitch = require("eleventy-plugin-embed-twitch");
 eleventyConfig.addPlugin(embedTwitch, {
   parent: "example.com"
+});
+```
+
+### If you’re using the bundle [eleventy-plugin-embed-everything](https://www.npmjs.com/package/eleventy-plugin-embed-everything):
+
+#### Before:
+```javascript
+const embedEverything = require("eleventy-plugin-embed-everything");
+eleventyConfig.addPlugin(embedEverything);
+```
+#### After:
+```javascript
+const embedEverything = require("eleventy-plugin-embed-twitch");
+eleventyConfig.addPlugin(embedEverything, {
+  twitch: {
+    options: {
+      parent: "example.com"
+    }
+  }
 });
 ```
 
